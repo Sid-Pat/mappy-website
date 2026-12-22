@@ -46,11 +46,21 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 section{padding-top:48px}
 h2{font-size:24px}
 .sub{color:var(--soft);margin-bottom:18px}
-ol{list-style:none;padding:0;counter-reset:s}
-li{counter-increment:s;position:relative;background:var(--surface);border-radius:10px;padding:14px 16px 14px 62px;margin-bottom:8px}
-li::before{content:counter(s);position:absolute;left:16px;top:16px;width:30px;height:30px;border-radius:50%;background:var(--green);color:#000;font-weight:700;display:grid;place-items:center;font-size:14px}
-h4{font-size:16px}
-li p,details p{color:var(--soft);font-size:15px}
+.road{list-style:none;padding:0;counter-reset:s;max-width:820px;margin:auto}
+.road li{counter-increment:s;position:relative;padding:0 0 22px 60px}
+.road li::before{content:counter(s);position:absolute;left:0;top:8px;z-index:1;width:40px;height:40px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--green);color:transparent}
+.road li::after{content:counter(s);position:absolute;left:0;top:8px;z-index:2;width:40px;height:40px;display:grid;place-items:center;color:#000;font-weight:700}
+.road li>div{background:var(--surface);border-radius:14px;padding:16px 18px}
+.road li>div::before{content:"";position:absolute;left:19px;top:52px;bottom:-6px;border-left:3px dashed var(--green);opacity:.6}
+.finish{position:relative;max-width:820px;margin:auto;padding:8px 0 0 60px;font-weight:700;color:var(--green)}
+.finish::before{content:"✓";position:absolute;left:4px;top:4px;width:32px;height:32px;border:3px solid var(--green);border-radius:50%;display:grid;place-items:center}
+h4{font-size:17px}
+.road p,details p{color:var(--soft);font-size:15px}
+.tabs{display:flex;width:max-content;margin:0 auto 28px;padding:4px;border-radius:99px;background:var(--high)}
+.tabs button{border:0;border-radius:99px;padding:10px 24px;background:none;color:var(--soft);font:600 15px P,sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--green);color:#000}
+#install,#guide{text-align:center}
+.road,.finish{text-align:left}
 .k{color:var(--text);background:var(--high);border-radius:6px;padding:1px 7px;font-weight:600;white-space:nowrap}
 details{background:var(--surface);border-radius:10px;padding:14px 16px;margin-bottom:8px}
 summary{cursor:pointer;font-weight:600}
@@ -67,11 +77,17 @@ nav.top{display:flex}
 #menuBtn,#menu{display:none}
 .hero{grid-template-columns:1.3fr 1fr;padding:56px}
 .phone{display:block}
-.guides{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
-#install ol{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-#install li{margin:0}
 .faq{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;align-items:start}
 .cols{grid-template-columns:1.4fr 1fr 1fr}
+.road,.finish{max-width:940px}
+.road li{width:50%;padding:0 52px 8px 0}
+.road li::before,.road li::after{left:auto;right:-20px}
+.road li:nth-child(even){margin-left:50%;padding:0 0 8px 52px}
+.road li:nth-child(even)::before,.road li:nth-child(even)::after{right:auto;left:-20px}
+.road li>div::before{left:auto;right:-1px;bottom:-12px}
+.road li:nth-child(even)>div::before{right:auto;left:-2px}
+.finish{width:max-content;padding:44px 0 0;text-align:center}
+.finish::before{left:calc(50% - 16px)}
 }
 </style>
 </head>
@@ -79,11 +95,11 @@ nav.top{display:flex}
 <header>
 <div class="wrap bar">
 <a class="brand" href="#top"><img src="logo.svg" alt=""><span>Mappy</span></a>
-<nav class="top" aria-label="Primary"><a href="#install">Install</a><a href="#owner">For owners</a><a href="#rider">For riders</a><a href="#help">Questions</a></nav>
+<nav class="top" aria-label="Primary"><a href="#install">Install</a><a href="#owner" data-t="owner">For owners</a><a href="#rider" data-t="rider">For riders</a><a href="#help">Questions</a></nav>
 <a class="btn small" href="https://github.com/Sid-Pat/mappy-releases/releases/download/v0.2/mappy-0.2.apk">Download</a>
 <button id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
 </div>
-<nav id="menu" aria-label="Mobile" hidden><a href="#install">Install</a><a href="#owner">For owners</a><a href="#rider">For riders</a><a href="#help">Questions</a></nav>
+<nav id="menu" aria-label="Mobile" hidden><a href="#install">Install</a><a href="#owner" data-t="owner">For owners</a><a href="#rider" data-t="rider">For riders</a><a href="#help">Questions</a></nav>
 </header>
 <main id="top" class="wrap">
 <div class="hero">
@@ -102,17 +118,18 @@ nav.top{display:flex}
 <div class="stop">4. Mehta villa <em>×2</em></div>
 </div>
 </div>
-<section id="install"><h2>Install the app</h2><p class="sub">About two minutes.</p><ol><li><h4>Download</h4><p>Tap <b class='k'>Download Mappy</b> on your Android phone.</p></li><li><h4>Open the file</h4><p>If your phone asks, allow <b class='k'>Install from this source</b>. You do this only once.</p></li><li><h4>Install</h4><p>Tap <b class='k'>Install</b>. If Play Protect warns you, choose <b class='k'>Scan app</b> or <b class='k'>Install anyway</b>. This is normal for apps outside the Play Store.</p></li><li><h4>Create your account</h4><p>Open Mappy, tap <b class='k'>New here? Create account</b>, and enter your name, phone number and a password.</p></li></ol></section>
-<div class="guides">
-<section id="owner"><h2>Shop owner guide</h2><p class="sub">Set up once, then deliver every day.</p><ol><li><h4>Create your shop</h4><p>In the <b class='k'>Shops</b> tab, tap <b class='k'>Create shop</b> and name it.</p></li><li><h4>Invite your riders</h4><p>Tap the avatar at the top right to see your invite code. Tap <b class='k'>Share</b> to send it. Delivering yourself? Skip this.</p></li><li><h4>Approve them</h4><p>When a rider joins, open the <b class='k'>Requests</b> tab and tap <b class='k'>Approve</b>.</p></li><li><h4>Add customers</h4><p>In <b class='k'>Orders</b>, tap <b class='k'>Customers</b>, then <b class='k'>+</b>. Enter the name and usual quantity, then <b class='k'>Use my current location</b> or <b class='k'>Pick on map</b>.</p></li><li><h4>Create a route</h4><p>Tap <b class='k'>Routes</b>, then <b class='k'>+</b>. A route is one delivery round, for example “Morning route”.</p></li><li><h4>Add stops</h4><p>Open the route and tap <b class='k'>Add stops</b>. Stops are the customers on this round.</p></li><li><h4>Put them in order</h4><p>Tap <b class='k'>Optimize</b> for a shorter order, or move stops with <b class='k'>Up</b> and <b class='k'>Down</b>. Always finish with <b class='k'>Save stop order</b>, or your stops are not kept.</p></li><li><h4>Choose who delivers</h4><p>Tap <b class='k'>Assign to…</b> and pick a rider, or yourself.</p></li></ol></section>
-<section id="rider"><h2>Rider guide</h2><p class="sub">Join your shop and start delivering.</p><ol><li><h4>Get the invite code</h4><p>Ask your shop owner for it.</p></li><li><h4>Join the shop</h4><p>In the <b class='k'>Shops</b> tab, tap <b class='k'>Join with code</b> and enter the code.</p></li><li><h4>Wait for approval</h4><p>Once the owner approves you, open the <b class='k'>Shops</b> tab and tap the shop.</p></li><li><h4>Open your route</h4><p>Go to <b class='k'>Orders</b> and tap your route. If there is none yet, ask the owner to assign one.</p></li><li><h4>Start the journey</h4><p>Tap <b class='k'>Start journey</b> to open your remaining stops in Google Maps, or <b class='k'>Navigate</b> for one house.</p></li><li><h4>Mark each house</h4><p>Tap <b class='k'>Delivered</b> or <b class='k'>Skip</b>. When every stop is marked, you are done.</p></li></ol></section>
-</div>
+<section id="install"><h2>Install the app</h2><p class="sub">About two minutes.</p><ol class='road'><li><div><h4>Download</h4><p>Tap <b class='k'>Download Mappy</b> on your Android phone.</p></div></li><li><div><h4>Install</h4><p>Open the file and tap <b class='k'>Install</b>. If asked, allow this source. If Play Protect warns you, choose <b class='k'>Install anyway</b>.</p></div></li><li><div><h4>Sign up</h4><p>Tap <b class='k'>New here? Create account</b>. Name, phone and password.</p></div></li></ol><p class='finish'>Installed</p></section>
+<section id="guide"><h2>How to use Mappy</h2><p class="sub">Who are you?</p>
+<div class="tabs"><button type="button" data-t="owner" aria-pressed="true">Shop owner</button><button type="button" data-t="rider" aria-pressed="false">Rider</button></div>
+<div id="owner"><ol class='road'><li><div><h4>Open your shop</h4><p><b class='k'>Shops</b> → <b class='k'>Create shop</b>. To add riders, tap the avatar, <b class='k'>Share</b> the invite code, then approve them in <b class='k'>Requests</b>.</p></div></li><li><div><h4>Add customers</h4><p><b class='k'>Orders</b> → <b class='k'>Customers</b> → <b class='k'>+</b>. Save each house with its location.</p></div></li><li><div><h4>Build a route</h4><p><b class='k'>Routes</b> → <b class='k'>+</b> → <b class='k'>Add stops</b>. Tap <b class='k'>Optimize</b>, then <b class='k'>Save stop order</b>.</p></div></li><li><div><h4>Pick who delivers</h4><p>Tap <b class='k'>Assign to…</b> and choose a rider, or yourself.</p></div></li></ol><p class='finish'>Ready to deliver</p></div>
+<div id="rider"><ol class='road'><li><div><h4>Join the shop</h4><p><b class='k'>Shops</b> → <b class='k'>Join with code</b>. Ask your owner for the code, then wait for approval.</p></div></li><li><div><h4>Open your route</h4><p>Tap your shop, go to <b class='k'>Orders</b> and tap your route.</p></div></li><li><div><h4>Deliver</h4><p>Tap <b class='k'>Start journey</b>. At each house, mark <b class='k'>Delivered</b> or <b class='k'>Skip</b>.</p></div></li></ol><p class='finish'>Round complete</p></div>
+</section>
 <section id="help"><h2>Questions</h2><p class="sub">Common doubts.</p><div class="faq"><details><summary>What is a route and a stop?</summary><p>A route is one delivery round. Each house on it is a stop.</p></details><details><summary>A customer wants a different quantity today. What do I do?</summary><p>Owners: tap <b class='k'>Customers</b>, then <b class='k'>Qty today</b> on that customer. <b class='k'>Qty always</b> changes it for every delivery from now.</p></details><details><summary>Can a rider add a customer?</summary><p>Yes, with <b class='k'>Add customer</b> in the Orders tab. The owner approves it in <b class='k'>Requests</b>.</p></details><details><summary>Can I own a shop and deliver too?</summary><p>Yes. Assign the route to yourself.</p></details><details><summary>Which phones work?</summary><p>Android 7.0 or newer. There is no iPhone version.</p></details><details><summary>The first screen takes a long time.</summary><p>The server may be waking up. Wait up to a minute and try again.</p></details></div></section>
 </main>
 <footer>
 <div class="wrap cols">
 <div><a class="brand" href="#top"><img src="logo.svg" alt=""><span>Mappy</span></a><p>Delivery routes, made easy. For shops that deliver to the same homes every day.</p><p>A product of <a class="parent" href="https://srplabs-web-studio.pages.dev" target="_blank" rel="noopener">SRP Labs</a>.</p></div>
-<div><h3>Quick links</h3><a href="#install">Install</a><a href="#owner">For owners</a><a href="#rider">For riders</a><a href="#help">Questions</a></div>
+<div><h3>Quick links</h3><a href="#install">Install</a><a href="#owner" data-t="owner">For owners</a><a href="#rider" data-t="rider">For riders</a><a href="#help">Questions</a></div>
 <div><h3>Get the app</h3><a href="https://github.com/Sid-Pat/mappy-releases/releases/download/v0.2/mappy-0.2.apk">Download for Android</a><p>Need help? Shop owners can tap “Talk to us” in the app.</p></div>
 </div>
 <div class="legal"><p class="wrap">© 2026 SRP Labs. Mappy is a product of SRP Labs. All rights reserved.</p></div>
@@ -122,6 +139,10 @@ const b=document.getElementById('menuBtn'),m=document.getElementById('menu');
 const set=o=>{m.hidden=!o;b.setAttribute('aria-expanded',o)};
 b.onclick=()=>set(m.hidden);
 m.onclick=()=>set(false);
+const show=t=>{for(const r of ['owner','rider']){document.getElementById(r).hidden=r!==t;
+document.querySelector('.tabs [data-t='+r+']').setAttribute('aria-pressed',r===t)}};
+for(const e of document.querySelectorAll('[data-t]'))e.addEventListener('click',()=>show(e.dataset.t));
+show(location.hash==='#rider'?'rider':'owner');
 </script>
 </body>
 </html>
